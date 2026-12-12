@@ -140,9 +140,9 @@ class TwilioController extends AdminController
         $configExists = \file_exists(self::CONFIG_FILE_PATH);
         if (!$configExists) $this->ensureConfigDirectoryExists();
 
-        $content = $configExists ? \file_get_contents(self::CONFIG_FILE_PATH) : self::DEFAULT_CONFIG;
+        $content = $configExists ? (\file_get_contents(self::CONFIG_FILE_PATH) ?: '') : self::DEFAULT_CONFIG;
 
-        $jsonStart = \strpos(haystack: $content, needle: '{');
+        $jsonStart = \strpos(haystack: $content, needle: '{') ?: 0;
         $phpHeader = \substr(string: $content, offset: 0, length: $jsonStart);
         $data = \json_decode(\substr(string: $content, offset: $jsonStart), associative: true) ?? [];
 

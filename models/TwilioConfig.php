@@ -12,7 +12,7 @@ namespace Osmium\Services\Twilio\Models;
  */
 class TwilioConfig
 {
-    private static ?object $config = null;
+    private static ?\stdClass $config = null;
     private static string $configPath = 'app/config/services/twilio.json.php';
 
     /**
@@ -20,7 +20,7 @@ class TwilioConfig
      * missing, so installing this service stays inert until someone visits
      * its settings page and saves credentials.
      */
-    public static function get(): object
+    public static function get(): \stdClass
     {
         $configLoaded = self::$config !== null;
         if ($configLoaded) return self::$config;
@@ -86,7 +86,7 @@ class TwilioConfig
         return \preg_match(pattern: '/^\+[1-9]\d{6,14}$/', subject: $number) === 1;
     }
 
-    private static function defaults(): object
+    private static function defaults(): \stdClass
     {
         return (object) [
             'enabled' => false,

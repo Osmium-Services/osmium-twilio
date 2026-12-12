@@ -83,6 +83,7 @@ class TwilioSms
      * Posts one message to Twilio. Used by the hook and the settings page's
      * test button, which sends even while the service is switched off.
      *
+     * @param \stdClass $config
      * @return string "ok: <message sid>" or "error: <reason>"
      */
     public static function deliver(object $config, string $to, string $body): string
